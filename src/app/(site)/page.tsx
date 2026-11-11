@@ -47,7 +47,7 @@ export default async function HomePage() {
 						{/* Small screens: photo on top, melting into the olive panel along a wave.
 						    Desktop: photo fills the right two-thirds, melting into olive along a
 						    curve; the text stays on olive because the photo is too pale for white text. */}
-						<div className='relative -z-20 aspect-[4/3] w-full sm:aspect-[16/9] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[66%]'>
+						<div className='relative -z-20 aspect-[4/3] w-full sm:aspect-[16/9] lg:absolute lg:top-18 lg:bottom-0 lg:right-0 lg:aspect-auto lg:w-[66%]'>
 							{/* One photo per layout, so each screen only downloads the one it shows. */}
 							<picture>
 								<source media='(min-width: 640px)' srcSet={wideHero} sizes='(min-width: 1024px) 66vw, 100vw' />
@@ -90,11 +90,6 @@ export default async function HomePage() {
 							<path fill='currentColor' opacity='0.4' filter='url(#hero-melt)' d='M-10 -10 H52 C60 8 62 28 59 46 C57 60 50 68 54 82 C56 92 52 102 50 110 H-10 Z' />
 							<path fill='currentColor' filter='url(#hero-melt)' d='M-10 -10 H47 C54 8 56 28 54 46 C52 60 45 68 49 82 C51 92 47 102 45 110 H-10 Z' />
 						</svg>
-						{/* Top shade keeps the transparent header's white links readable over the pale photo. */}
-						<div
-							className='absolute inset-x-0 top-0 -z-10 hidden h-40 bg-gradient-to-b from-black/75 via-black/55 via-50% to-transparent lg:block'
-							aria-hidden='true'
-						/>
 
 						{/* Text lines up with the header's logo via the same container width. */}
 						<div className='mx-auto -mt-10 flex w-full max-w-7xl flex-1 flex-col px-4 pb-8 sm:-mt-16 sm:px-6 sm:pb-10 lg:mt-0 lg:justify-center lg:px-10 lg:pt-32 lg:pb-20'>

@@ -66,6 +66,9 @@
 	--hdr-btn-bg: #ffffff;
 }
 body:has([data-dark-hero]) .site-header[data-scrolled='false'] {
+	/* One solid colour, so the hero's photo, curve and shading don't show
+	   through the bar as stripes of different shades. */
+	background-color: var(--brand-olive-deep);
 	--hdr-logo: var(--brand-cream);
 	--hdr-fg: rgb(255 255 255 / 0.92);
 	--hdr-fg-hover: #ffffff;
