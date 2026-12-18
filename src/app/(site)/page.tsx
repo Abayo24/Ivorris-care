@@ -22,12 +22,12 @@ import { getLatestPosts } from '@/lib/blog/posts';
 
 export const metadata: Metadata = {
 	...pageMetadata({
-		title: 'Home-Based Care & Home Nursing in Nairobi',
+		title: 'Home Care & Home-Based Care in Nairobi, Kenya',
 		description:
-			'Nurse-led home-based care in Nairobi. We help families with home nursing, elderly care and care after hospital discharge — talk to a nurse on WhatsApp.',
+			'Nurse-led home care in Nairobi, Kenya: home nursing, elderly care and care after hospital discharge, plus hospital bed hire. Talk to a nurse on WhatsApp.',
 		path: '/',
 	}),
-	title: { absolute: 'Home-Based Care & Home Nursing in Nairobi | Ivorris Care' },
+	title: { absolute: 'Home Care & Home-Based Care in Nairobi, Kenya | Ivorris Care' },
 };
 
 const { props: narrowHero } = getImageProps({ src: photos.hero.src, alt: '', width: 1800, height: 2700, sizes: '100vw' });
@@ -94,7 +94,9 @@ export default async function HomePage() {
 						{/* Text lines up with the header's logo via the same container width. */}
 						<div className='mx-auto -mt-10 flex w-full max-w-7xl flex-1 flex-col px-4 pb-8 sm:-mt-16 sm:px-6 sm:pb-10 lg:mt-0 lg:justify-center lg:px-10 lg:pt-32 lg:pb-20'>
 							<div className='hero-in max-w-2xl lg:max-w-[min(36rem,42vw)]'>
-								<Eyebrow tone='light'>Nurse-led care navigation · {site.contact.city}</Eyebrow>
+								<Eyebrow tone='light'>
+									Nurse-led home care · {site.contact.city}, {site.contact.country}
+								</Eyebrow>
 								<h1 className='mt-5 text-[2.6rem] leading-[1.05] text-white sm:text-6xl lg:text-[clamp(3rem,4.6vw,4.4rem)]'>
 									Not sure what care you need?{' '}
 									<span className='relative whitespace-nowrap'>

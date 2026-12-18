@@ -15,7 +15,7 @@ const whatsappNumber = env(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER, '25470581911
 
 export const site = {
 	name: 'Ivorris Care',
-	url: env(process.env.NEXT_PUBLIC_SITE_URL, 'https://ivorriscare.vercel.app').replace(/\/$/, ''),
+	url: env(process.env.NEXT_PUBLIC_SITE_URL, 'https://ivorriscare.co.ke').replace(/\/$/, ''),
 	tagline: 'Connecting you to the right care, people and resources.',
 	description:
 		'Ivorris Care is a nurse-led home-based care, healthcare navigation and care coordination service in Nairobi, Kenya. We help individuals and families make sense of their healthcare and care needs, understand their options, and connect with the right support.',
@@ -30,6 +30,15 @@ export const site = {
 		country: 'Kenya',
 		countryCode: 'KE',
 	},
+	/**
+	 * The business's own profiles elsewhere (Google Business Profile, Facebook,
+	 * Instagram, LinkedIn, directories), comma-separated in NEXT_PUBLIC_SOCIAL_LINKS.
+	 * They tell search engines and AI assistants these profiles are the same business.
+	 */
+	sameAs: env(process.env.NEXT_PUBLIC_SOCIAL_LINKS, '')
+		.split(',')
+		.map((link) => link.trim())
+		.filter((link) => /^https:\/\//.test(link)),
 } as const;
 
 /**

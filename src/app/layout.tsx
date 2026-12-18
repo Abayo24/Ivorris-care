@@ -23,7 +23,7 @@ const sans = DM_Sans({
 export const metadata: Metadata = {
 	metadataBase: new URL(site.url),
 	title: {
-		default: `${site.name} — Nurse-led healthcare navigation in Nairobi`,
+		default: `${site.name} — Nurse-led home care in Nairobi, Kenya`,
 		template: `%s | ${site.name}`,
 	},
 	description: site.description,

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 import { site } from '@/content/site';
-import type { Faq } from '@/content/services';
+import { services, type Faq } from '@/content/services';
 
 export const absoluteUrl = (path = '/') =>
 	/^https?:\/\//.test(path) ? path : `${site.url}${path.startsWith('/') ? path : `/${path}`}`;
@@ -58,14 +58,22 @@ export function pageMetadata({
 
 export const organizationId = `${site.url}/#organization`;
 
+/**
+ * The business itself. MedicalBusiness is a LocalBusiness, which is what Google
+ * and AI assistants use to answer "home care in Nairobi"-type searches. Ivorris
+ * visits people at home (a service-area business), so there is no street
+ * address, opening hours or price range here — none of those are published yet.
+ */
 export function organizationJsonLd() {
 	return {
 		'@context': 'https://schema.org',
-		'@type': 'Organization',
+		'@type': 'MedicalBusiness',
 		'@id': organizationId,
 		name: site.name,
+		alternateName: ['Ivorris', 'Ivorris Care Kenya'],
 		url: site.url,
 		logo: absoluteUrl('/logo-mark.png'),
+		image: absoluteUrl('/opengraph-image'),
 		description: site.description,
 		slogan: site.tagline,
 		email: site.contact.email,
@@ -73,14 +81,41 @@ export function organizationJsonLd() {
 		address: {
 			'@type': 'PostalAddress',
 			addressLocality: site.contact.city,
+			addressRegion: 'Nairobi County',
 			addressCountry: site.contact.countryCode,
 		},
 		areaServed: [
 			{ '@type': 'City', name: site.contact.city },
+			{ '@type': 'AdministrativeArea', name: 'Nairobi County' },
 			{ '@type': 'Country', name: site.contact.country },
 		],
+		...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
+		hasOfferCatalog: {
+			'@type': 'OfferCatalog',
+			name: `Home-based care services in ${site.contact.city}`,
+			itemListElement: [
+				...services.map((s) => ({
+					'@type': 'Offer',
+					itemOffered: {
+						'@type': 'Service',
+						name: s.name,
+						description: s.definition.answer,
+						url: absoluteUrl(`/services/${s.slug}`),
+					},
+				})),
+				{
+					'@type': 'Offer',
+					itemOffered: {
+						'@type': 'Service',
+						name: 'Medical equipment hire',
+						url: absoluteUrl('/equipment'),
+					},
+				},
+			],
+		},
 		knowsAbout: [
 			'Home-based care',
+			'Home care services in Kenya',
 			'Home nursing',
 			'Care needs assessment',
 			'Elderly care at home',

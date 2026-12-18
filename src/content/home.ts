@@ -103,6 +103,16 @@ export const reasons = [
 
 export const homeFaqs: Faq[] = [
 	{
+		question: 'What is home-based care?',
+		answer:
+			'Home-based care means getting health and care support where a person lives instead of in hospital. In Kenya it can include home nursing, care after hospital discharge, elderly care, guidance for family caregivers and equipment such as hospital beds. Ivorris Care is a nurse-led home-based care service in Nairobi.',
+	},
+	{
+		question: 'Who offers nurse-led home care in Nairobi, Kenya?',
+		answer:
+			'Ivorris Care offers nurse-led home care in Nairobi, Kenya: care needs assessments, care after hospital discharge, home nursing, guidance for family caregivers and medical equipment hire. It also helps families find caregivers, physiotherapists and specialists. Contact Ivorris on WhatsApp to talk to a nurse.',
+	},
+	{
 		question: 'How do I get a home nurse in Nairobi?',
 		answer:
 			"Tell us what's going on — message Ivorris on WhatsApp or use the contact form. The team will help you understand what support is appropriate. Ivorris provides nurse-led home nursing within its professional scope, and helps you connect with other support where needed.",
