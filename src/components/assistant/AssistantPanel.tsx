@@ -16,7 +16,7 @@ import {
 import { Chat, Close } from '@/components/ui/Icons';
 import { answerFor, GREETING, STARTER_TOPICS, topicById, UNKNOWN_ANSWER } from '@/content/assistant';
 import { whatsappLink } from '@/content/site';
-import { NurseAvatar } from './NurseAvatar';
+import { RobotAvatar } from './RobotAvatar';
 import { createRecognition, pickVoice, speak, type Recognition } from './voice';
 
 type Message = { role: 'user' | 'assistant'; content: string; next?: string[] };
@@ -265,7 +265,7 @@ export function AssistantPanel({ onClose, startWithVoice = false }: { onClose: (
 			{/* Header */}
 			<div className='flex items-center justify-between gap-3 bg-olive-deep px-4 py-3.5 text-white'>
 				<div className='flex items-center gap-3'>
-					<NurseAvatar speaking={speaking} className='h-11 w-11' />
+					<RobotAvatar speaking={speaking} className='h-11 w-11' />
 					<div>
 						<h2 id={titleId} className='font-sans text-base font-semibold text-white'>
 							Ask Ivorris
