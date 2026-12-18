@@ -84,10 +84,10 @@ export default async function HomePage() {
 						>
 							<defs>
 								<filter id='hero-melt' x='-10%' y='-10%' width='120%' height='120%'>
-									<feGaussianBlur stdDeviation='1.4' />
+									{/* Just enough to soften the edge, not a shadow. */}
+									<feGaussianBlur stdDeviation='0.35' />
 								</filter>
 							</defs>
-							<path fill='currentColor' opacity='0.4' filter='url(#hero-melt)' d='M-10 -10 H52 C60 8 62 28 59 46 C57 60 50 68 54 82 C56 92 52 102 50 110 H-10 Z' />
 							<path fill='currentColor' filter='url(#hero-melt)' d='M-10 -10 H47 C54 8 56 28 54 46 C52 60 45 68 49 82 C51 92 47 102 45 110 H-10 Z' />
 						</svg>
 
